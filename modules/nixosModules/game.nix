@@ -3,6 +3,10 @@
   flake.nixosModules.games =
     { pkgs, ... }:
     {
+      nixpkgs.overlays = [ inputs.eden.overlays.default ];
+      imports = [ inputs.eden.nixosModules.default ];
+      programs.eden.enable = true;
+
       # nixpkgs.config.allowBroken = true;
       programs = {
         gamemode.enable = true;
