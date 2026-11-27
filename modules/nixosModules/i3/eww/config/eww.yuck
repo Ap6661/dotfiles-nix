@@ -12,7 +12,7 @@
 
 (defwidget powermenu_layout []
  (box
-  :orientantion "horizontal"
+  ;:orientantion "horizontal"
   :class "transparent"
   :spacing 160
  (box 
@@ -68,9 +68,9 @@
 
   (for i in battery-list
     (_battery
-     :visible {EWW_BATTERY[i] != "null"}
-     :capacity {EWW_BATTERY[i].capacity}
-     :charging {EWW_BATTERY[i].status}
+     :visible {EWW_BATTERY?.[i] != "null"}
+     :capacity {EWW_BATTERY?.[i]?.capacity ?: 0}
+     :charging {EWW_BATTERY?.[i]?.status ?: "Discharging"}
      :icons {'
       { 
       "Charging": 
@@ -231,7 +231,7 @@
 )
 
 (defpoll time :interval "5s"
- :initial `date +'{}'`
+ :initial `{"hour":"%H","min":"%M", "weekday":"%a", "month":"%b", "day":"%m/%d"}`
  `date +'{"hour":"%H","min":"%M", "weekday":"%a", "month":"%b", "day":"%m/%d"}'`)
 
 (defpoll beats :interval "5s"
@@ -249,7 +249,7 @@
 ; pipewire things
 ;
 (defpoll volume :interval "3s"
-  :initial `0`
+  :initial `{"volume": "0"}`
   `wpctl get-volume @DEFAULT_AUDIO_SINK@ \
   | awk '{printf "{\\\"volume\\\": \\\"" $2*100 "\\\",\\\"muted\\\": \\\"" $3 "\\\"}" }'`
 )
