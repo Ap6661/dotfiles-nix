@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
 
   flake.nixosModules.messaging =
@@ -20,9 +20,10 @@
         '')
 
         telegram-desktop
-        (writeScriptBin "element-desktop" /* bash */ ''
-          ${pkgs.element-desktop}/bin/element-desktop --password-store="gnome-libsecret" $@
-        '')
+        # (writeScriptBin "element-desktop" /* bash */ ''
+        #   ${pkgs.element-desktop}/bin/element-desktop --password-store="gnome-libsecret" $@
+        # '')
+        inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
       ];
 
       services.gnome.gnome-keyring.enable = true;
